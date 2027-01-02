@@ -24,6 +24,7 @@ model User {
   posts          Post[]
   subscription   Subscription?
   usageLimits    UsageLimit[]
+  aiUsageLogs    AiUsageLog[]
 
   @@index([email])
   @@map("users")
@@ -153,4 +154,24 @@ model UsageLimit {
   @@unique([userId, periodStart], name: "unique_user_period")
   @@index([userId, periodStart])
   @@map("usage_limits")
+}
+
+model AiUsageLog {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  operation        String
+  provider         String   @default("gemini")
+  model            String?
+  status           String
+  errorCode        String?  @map("error_code")
+  promptTokens     Int?     @map("prompt_tokens")
+  completionTokens Int?     @map("completion_tokens")
+  totalTokens      Int?     @map("total_tokens")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([operation, status])
+  @@map("ai_usage_logs")
 }

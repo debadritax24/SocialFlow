@@ -11,6 +11,7 @@ import {
   PLATFORM_CONFIG,
   validateContentForPlatforms,
 } from '@/lib/config/platforms';
+import { AiAssistantPanel } from '@/components/ai/ai-assistant-panel';
 import { DeletePostDialog } from '@/components/posts/delete-post-dialog';
 import { PostStatusBadge } from '@/components/posts/post-status-badge';
 import type { PostSummary, SelectableSocialAccount } from '@/types/post.types';
@@ -275,6 +276,17 @@ export function PostEditor({ mode, initialPost, accounts }: PostEditorProps) {
               </span>
             </div>
           </div>
+
+          <AiAssistantPanel
+            editorContent={content}
+            onUseContent={(text) => {
+              setContent(text);
+              setErrorMessage(null);
+              setSuccessMessage(
+                'AI draft transferred into the editor. Review and save when ready.'
+              );
+            }}
+          />
         </div>
 
         <div className="space-y-4">

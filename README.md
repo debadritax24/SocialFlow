@@ -195,7 +195,7 @@ socialflow/
    Fill in the required values:
    - `DATABASE_URL`: PostgreSQL connection string
    - `CLERK_SECRET_KEY` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: Clerk credentials
-   - `GEMINI_API_KEY`: Google AI API key
+   - `GEMINI_API_KEY`: Google AI API key (optional: `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`)
    - `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY`: Inngest credentials
    - `TWITTER_CLIENT_ID` and `TWITTER_CLIENT_SECRET`: X OAuth credentials
    - `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`: LinkedIn OAuth credentials

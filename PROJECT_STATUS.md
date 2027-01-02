@@ -6,6 +6,7 @@
 - **Phase 1: Project Setup and Foundation** ✅ COMPLETE (Next.js 15, TypeScript, Tailwind CSS v4, Prisma + Supabase schema, Upstash Redis rate limiter, Clerk auth shell)
 - **Phase 2: User Management and Dashboard** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
 - **Phase 3: Post Management** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
+- **Phase 4: AI Content Assistant** ✅ COMPLETE (code & unit tests verified; live Gemini API & Supabase migration pending `.env.local` credentials)
 
 ---
 
@@ -239,32 +240,27 @@ PostTarget (1) ─→ (N) PublishingAttempt
 
 ## Next Steps
 
-### Live Verification Prerequisite (Phases 2–3)
-- [ ] Create `.env.local` with Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, and Clerk credentials
-- [ ] Run `pnpm db:migrate --name init` and verify live `/api/v1/users/me`, `/api/v1/posts`, `/dashboard`, and `/posts` against Supabase
+### Live Verification Prerequisite (Phases 2–4)
+- [ ] Copy `.env.example` to `.env.local` and add Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, Clerk, and Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`) credentials
+- [ ] Run `pnpm db:migrate --name init` (includes `ai_usage_logs` table) and verify live `/api/v1/users/me`, `/api/v1/posts`, `/api/v1/ai/{generate,refine,adapt}`, `/dashboard`, and `/posts`
 
-### Phase 4: AI Content Assistant (Do not begin until Phase 3 passes live verification)
+### Phase 5: OAuth Integration (Do not begin until Phase 4 passes live verification)
 
-**Estimated Duration**: 1 week  
+**Estimated Duration**: 1–2 weeks  
 **Start Date**: TBD
 
 #### Tasks
 
-1. **AI Service & Gemini Client**
-   - [ ] `src/lib/ai/gemini-client.ts`
-   - [ ] `src/lib/services/ai.service.ts`
-   - [ ] `src/types/ai.types.ts`
+1. **Token Encryption & Account Service**
+   - [ ] `src/lib/crypto/encryption.ts` (AES-256-GCM)
+   - [ ] `src/lib/services/account.service.ts`
 
-2. **AI API Routes**
-   - [ ] `/api/v1/ai/generate`
-   - [ ] `/api/v1/ai/rephrase`
-   - [ ] `/api/v1/ai/shorten`
-   - [ ] `/api/v1/ai/expand`
-   - [ ] `/api/v1/ai/adapt`
+2. **OAuth 2.0 Flows**
+   - [ ] X (Twitter) OAuth 2.0 (state + PKCE)
+   - [ ] LinkedIn OAuth 2.0
 
-3. **AI Assistant UI**
-   - [ ] AI assistant dialog integrated into post editor
-   - [ ] Upstash Redis rate limiting (`aiRateLimit`)
+3. **Account Management UI**
+   - [ ] `/accounts` page with connect/disconnect and token expiry status
 
 ---
 
@@ -412,9 +408,10 @@ PostTarget (1) ─→ (N) PublishingAttempt
 | 2027-01-02 | Phase 1 | Scaffolded Next.js, Prisma (Supabase), Upstash Redis rate limiter, Clerk auth shell, and dashboard layout |
 | 2027-01-02 | Phase 2 | Implemented Clerk-to-PostgreSQL user sync, `UserService`, Zod validators, `GET`/`PATCH /api/v1/users/me`, live dashboard UI with loading/empty/error states, and 13 passing Vitest unit tests |
 | 2027-01-02 | Phase 3 | Implemented configurable platform rules, `PostService` (CRUD, drafts, ownership & account checks, filtering, sorting, pagination), `/api/v1/posts` & `/api/v1/posts/[id]`, responsive posts list/create/edit UI with delete confirmation, and 16 new Vitest unit tests (29 total passing) |
+| 2027-01-02 | Phase 4 | Implemented server-only Gemini provider abstraction, `AiUsageLog` schema model & best-effort tracker, `AIService` (generate/refine/adapt with platform-limit & output validation), `/api/v1/ai/{generate,refine,adapt}` with Upstash `aiRateLimit`, AI assistant panel integrated into `PostEditor`, restored `.env.example`, and 14 new Vitest unit tests (43 total passing) |
 
 ---
 
-**Current Status**: ✅ Phase 3 Implemented & Unit-Verified (live Supabase migration & round-trip pending `.env.local`)  
-**Next Milestone**: Complete live DB verification, then begin Phase 4 (AI Content Assistant)  
-**Overall Progress**: 3/8 phases implemented (Phase 0 not counted in timeline)
+**Current Status**: ✅ Phase 4 Implemented & Unit-Verified (live Gemini API & Supabase migration pending `.env.local`)  
+**Next Milestone**: Complete live DB & Gemini verification, then begin Phase 5 (OAuth Integration)  
+**Overall Progress**: 4/8 phases implemented (Phase 0 not counted in timeline)
