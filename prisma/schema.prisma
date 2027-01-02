@@ -1,0 +1,156 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  name             String?
+  avatarUrl        String?  @map("avatar_url")
+  subscriptionPlan String   @default("free") @map("subscription_plan")
+  timezone         String   @default("UTC")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  socialAccounts SocialAccount[]
+  posts          Post[]
+  subscription   Subscription?
+  usageLimits    UsageLimit[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model SocialAccount {
+  id                    String    @id @default(uuid())
+  userId                String    @map("user_id")
+  platform              String
+  platformUserId        String    @map("platform_user_id")
+  platformUsername      String?   @map("platform_username")
+  platformName          String?   @map("platform_name")
+  platformAvatarUrl     String?   @map("platform_avatar_url")
+  accessTokenEncrypted  String    @map("access_token_encrypted") @db.Text
+  refreshTokenEncrypted String?   @map("refresh_token_encrypted") @db.Text
+  tokenExpiresAt        DateTime? @map("token_expires_at")
+  scope                 String?
+  isActive              Boolean   @default(true) @map("is_active")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postTargets PostTarget[]
+
+  @@unique([userId, platform, platformUserId], name: "unique_user_platform_account")
+  @@index([userId])
+  @@index([platform])
+  @@map("social_accounts")
+}
+
+model Post {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  content     String    @db.Text
+  mediaUrls   Json      @default("[]") @map("media_urls")
+  status      String    @default("draft")
+  scheduledAt DateTime? @map("scheduled_at")
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postTargets PostTarget[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([userId, status])
+  @@map("posts")
+}
+
+model PostTarget {
+  id              String    @id @default(uuid())
+  postId          String    @map("post_id")
+  socialAccountId String    @map("social_account_id")
+  platformStatus  String    @default("pending") @map("platform_status")
+  externalPostId  String?   @map("external_post_id")
+  externalPostUrl String?   @map("external_post_url")
+  errorMessage    String?   @map("error_message") @db.Text
+  publishedAt     DateTime? @map("published_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  socialAccount      SocialAccount       @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+  publishingAttempts PublishingAttempt[]
+
+  @@index([postId])
+  @@index([socialAccountId])
+  @@index([platformStatus])
+  @@map("post_targets")
+}
+
+model PublishingAttempt {
+  id              String   @id @default(uuid())
+  postTargetId    String   @map("post_target_id")
+  attemptNumber   Int      @map("attempt_number")
+  status          String
+  httpStatusCode  Int?     @map("http_status_code")
+  errorCode       String?  @map("error_code")
+  errorMessage    String?  @map("error_message") @db.Text
+  requestPayload  Json?    @map("request_payload")
+  responsePayload Json?    @map("response_payload")
+  attemptedAt     DateTime @default(now()) @map("attempted_at")
+
+  postTarget PostTarget @relation(fields: [postTargetId], references: [id], onDelete: Cascade)
+
+  @@index([postTargetId])
+  @@index([status])
+  @@index([attemptedAt])
+  @@map("publishing_attempts")
+}
+
+model Subscription {
+  id                   String    @id @default(uuid())
+  userId               String    @unique @map("user_id")
+  plan                 String
+  status               String    @default("active")
+  stripeCustomerId     String?   @map("stripe_customer_id")
+  stripeSubscriptionId String?   @map("stripe_subscription_id")
+  currentPeriodStart   DateTime? @map("current_period_start")
+  currentPeriodEnd     DateTime? @map("current_period_end")
+  cancelAtPeriodEnd    Boolean   @default(false) @map("cancel_at_period_end")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+model UsageLimit {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  periodStart    DateTime @map("period_start") @db.Date
+  periodEnd      DateTime @map("period_end") @db.Date
+  postsCreated   Int      @default(0) @map("posts_created")
+  postsScheduled Int      @default(0) @map("posts_scheduled")
+  aiRequests     Int      @default(0) @map("ai_requests")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, periodStart], name: "unique_user_period")
+  @@index([userId, periodStart])
+  @@map("usage_limits")
+}
