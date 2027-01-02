@@ -412,10 +412,11 @@ export const aiRateLimit = new Ratelimit({
 
 ---
 
-## Phase 5: OAuth Integration
+## Phase 5: OAuth Integration ✅
 
 **Duration**: 1-2 weeks  
 **Priority**: Critical  
+**Status**: Implemented (code & unit tests verified; live X/LinkedIn OAuth verification pending real `.env` credentials)
 
 ### 5.1 Account Service
 

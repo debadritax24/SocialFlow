@@ -6,7 +6,8 @@
 - **Phase 1: Project Setup and Foundation** ✅ COMPLETE (Next.js 15, TypeScript, Tailwind CSS v4, Prisma + Supabase schema, Upstash Redis rate limiter, Clerk auth shell)
 - **Phase 2: User Management and Dashboard** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
 - **Phase 3: Post Management** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
-- **Phase 4: AI Content Assistant** ✅ COMPLETE (code & unit tests verified; live Gemini API & Supabase migration pending `.env.local` credentials)
+- **Phase 4: AI Content Assistant** ✅ COMPLETE (code & unit tests verified; live Gemini API & Supabase migration pending `.env` credentials)
+- **Phase 5: OAuth and Social Account Integration** ✅ COMPLETE (code & unit tests verified; live X/LinkedIn OAuth verification pending developer app credentials)
 
 ---
 
@@ -240,27 +241,23 @@ PostTarget (1) ─→ (N) PublishingAttempt
 
 ## Next Steps
 
-### Live Verification Prerequisite (Phases 2–4)
-- [ ] Copy `.env.example` to `.env.local` and add Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, Clerk, and Gemini (`GEMINI_API_KEY`, optional `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`) credentials
-- [ ] Run `pnpm db:migrate --name init` (includes `ai_usage_logs` table) and verify live `/api/v1/users/me`, `/api/v1/posts`, `/api/v1/ai/{generate,refine,adapt}`, `/dashboard`, and `/posts`
+### Live Verification Prerequisite (Phases 2–5)
+- [ ] Populate `.env` with Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, Clerk, Gemini, `ENCRYPTION_KEY`, and X/LinkedIn OAuth credentials
+- [ ] Run `pnpm db:migrate --name init` and verify live `/api/v1/users/me`, `/api/v1/posts`, `/api/v1/ai/*`, and `/api/v1/accounts/*`
 
-### Phase 5: OAuth Integration (Do not begin until Phase 4 passes live verification)
+### Phase 6: Scheduling and Publishing (Do not begin until Phase 5 passes live verification)
 
 **Estimated Duration**: 1–2 weeks  
 **Start Date**: TBD
 
 #### Tasks
 
-1. **Token Encryption & Account Service**
-   - [ ] `src/lib/crypto/encryption.ts` (AES-256-GCM)
-   - [ ] `src/lib/services/account.service.ts`
+1. **Inngest Setup**
+   - [ ] `inngest/client.ts`, `scheduler.ts`, `publisher.ts`, `/api/inngest`
 
-2. **OAuth 2.0 Flows**
-   - [ ] X (Twitter) OAuth 2.0 (state + PKCE)
-   - [ ] LinkedIn OAuth 2.0
-
-3. **Account Management UI**
-   - [ ] `/accounts` page with connect/disconnect and token expiry status
+2. **Publishing Adapters**
+   - [ ] `SocialMediaAdapter` interface + X & LinkedIn adapters
+   - [ ] Retry logic, idempotency, and `publishing_attempts` audit logging
 
 ---
 
@@ -409,9 +406,10 @@ PostTarget (1) ─→ (N) PublishingAttempt
 | 2027-01-02 | Phase 2 | Implemented Clerk-to-PostgreSQL user sync, `UserService`, Zod validators, `GET`/`PATCH /api/v1/users/me`, live dashboard UI with loading/empty/error states, and 13 passing Vitest unit tests |
 | 2027-01-02 | Phase 3 | Implemented configurable platform rules, `PostService` (CRUD, drafts, ownership & account checks, filtering, sorting, pagination), `/api/v1/posts` & `/api/v1/posts/[id]`, responsive posts list/create/edit UI with delete confirmation, and 16 new Vitest unit tests (29 total passing) |
 | 2027-01-02 | Phase 4 | Implemented server-only Gemini provider abstraction, `AiUsageLog` schema model & best-effort tracker, `AIService` (generate/refine/adapt with platform-limit & output validation), `/api/v1/ai/{generate,refine,adapt}` with Upstash `aiRateLimit`, AI assistant panel integrated into `PostEditor`, restored `.env.example`, and 14 new Vitest unit tests (43 total passing) |
+| 2027-01-02 | Phase 5 | Implemented AES-256-GCM token encryption (strict hex/length validation), encrypted `HttpOnly` OAuth state + PKCE utilities, X & LinkedIn OAuth 2.0 providers, `AccountService`, `/api/v1/accounts` + connect/callback/refresh/disconnect endpoints, `/accounts` UI, and 10 new Vitest unit tests (53 total passing) |
 
 ---
 
-**Current Status**: ✅ Phase 4 Implemented & Unit-Verified (live Gemini API & Supabase migration pending `.env.local`)  
-**Next Milestone**: Complete live DB & Gemini verification, then begin Phase 5 (OAuth Integration)  
-**Overall Progress**: 4/8 phases implemented (Phase 0 not counted in timeline)
+**Current Status**: ✅ Phase 5 Implemented & Unit-Verified (live OAuth, Gemini & Supabase verification pending real `.env` credentials)  
+**Next Milestone**: Complete live OAuth & DB verification, then begin Phase 6 (Scheduling & Publishing)  
+**Overall Progress**: 5/8 phases implemented (Phase 0 not counted in timeline)

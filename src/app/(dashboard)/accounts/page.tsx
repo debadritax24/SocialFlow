@@ -1,10 +1,26 @@
-export default function AccountsPage() {
+import { Suspense } from 'react';
+import { syncAuthenticatedUser } from '@/lib/auth/sync-user';
+import { getOAuthConfigurationStatus } from '@/lib/oauth/registry';
+import { accountService } from '@/lib/services/account.service';
+import { AccountsClient } from '@/components/accounts/accounts-client';
+
+export const dynamic = 'force-dynamic';
+
+export default async function AccountsPage() {
+  const user = await syncAuthenticatedUser();
+  const initialAccounts = await accountService.listAccounts(
+    user.id,
+    {},
+    user.id
+  );
+  const providerConfigured = getOAuthConfigurationStatus();
+
   return (
-    <div className="mx-auto max-w-6xl space-y-2">
-      <h1 className="text-2xl font-bold tracking-tight">Accounts</h1>
-      <p className="text-sm text-slate-600 dark:text-slate-400">
-        X (Twitter) and LinkedIn OAuth integration will be implemented in Phase 5.
-      </p>
-    </div>
+    <Suspense fallback={null}>
+      <AccountsClient
+        initialAccounts={initialAccounts}
+        providerConfigured={providerConfigured}
+      />
+    </Suspense>
   );
 }

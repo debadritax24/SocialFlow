@@ -197,8 +197,8 @@ socialflow/
    - `CLERK_SECRET_KEY` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: Clerk credentials
    - `GEMINI_API_KEY`: Google AI API key (optional: `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`)
    - `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY`: Inngest credentials
-   - `TWITTER_CLIENT_ID` and `TWITTER_CLIENT_SECRET`: X OAuth credentials
-   - `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`: LinkedIn OAuth credentials
+   - `TWITTER_CLIENT_ID`, `TWITTER_CLIENT_SECRET`, and `TWITTER_REDIRECT_URI`: X OAuth 2.0 (PKCE) credentials (scopes: `tweet.read`, `tweet.write`, `users.read`, `offline.access`)
+   - `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, and `LINKEDIN_REDIRECT_URI`: LinkedIn OAuth 2.0 credentials (scopes: `openid`, `profile`, `email`, `w_member_social`)
    - `ENCRYPTION_KEY`: 32-byte hex string for token encryption
 
 4. **Set up the database**
