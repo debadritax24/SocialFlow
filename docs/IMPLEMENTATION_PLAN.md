@@ -537,10 +537,11 @@ LINKEDIN_REDIRECT_URI=http://localhost:3000/api/v1/accounts/linkedin/callback
 
 ---
 
-## Phase 6: Scheduling and Publishing
+## Phase 6: Scheduling and Publishing ✅
 
 **Duration**: 1-2 weeks  
 **Priority**: Critical  
+**Status**: Implemented (code & unit tests verified; live Inngest/OAuth/Supabase verification pending `.env` credentials)
 
 ### 6.1 Inngest Setup
 

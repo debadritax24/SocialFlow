@@ -8,6 +8,7 @@
 - **Phase 3: Post Management** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
 - **Phase 4: AI Content Assistant** ✅ COMPLETE (code & unit tests verified; live Gemini API & Supabase migration pending `.env` credentials)
 - **Phase 5: OAuth and Social Account Integration** ✅ COMPLETE (code & unit tests verified; live X/LinkedIn OAuth verification pending developer app credentials)
+- **Phase 6: Scheduling and Publishing** ✅ COMPLETE (Inngest client/functions, X & LinkedIn adapters, `SchedulingService`, `PublishingService`, schedule/publish APIs, and unit tests verified)
 
 ---
 
@@ -407,9 +408,10 @@ PostTarget (1) ─→ (N) PublishingAttempt
 | 2027-01-02 | Phase 3 | Implemented configurable platform rules, `PostService` (CRUD, drafts, ownership & account checks, filtering, sorting, pagination), `/api/v1/posts` & `/api/v1/posts/[id]`, responsive posts list/create/edit UI with delete confirmation, and 16 new Vitest unit tests (29 total passing) |
 | 2027-01-02 | Phase 4 | Implemented server-only Gemini provider abstraction, `AiUsageLog` schema model & best-effort tracker, `AIService` (generate/refine/adapt with platform-limit & output validation), `/api/v1/ai/{generate,refine,adapt}` with Upstash `aiRateLimit`, AI assistant panel integrated into `PostEditor`, restored `.env.example`, and 14 new Vitest unit tests (43 total passing) |
 | 2027-01-02 | Phase 5 | Implemented AES-256-GCM token encryption (strict hex/length validation), encrypted `HttpOnly` OAuth state + PKCE utilities, X & LinkedIn OAuth 2.0 providers, `AccountService`, `/api/v1/accounts` + connect/callback/refresh/disconnect endpoints, `/accounts` UI, and 10 new Vitest unit tests (53 total passing) |
+| 2027-01-02 | Phase 6 | Implemented Inngest client, cron scheduler & retryable publisher functions, `/api/inngest`, X & LinkedIn publishing adapters, `SchedulingService`, `PublishingService` (idempotency, token auto-refresh, audit logging without token leaks), `POST /api/v1/posts/[id]/{schedule,publish}`, and 7 new Vitest unit tests (60 total passing) |
 
 ---
 
-**Current Status**: ✅ Phase 5 Implemented & Unit-Verified (live OAuth, Gemini & Supabase verification pending real `.env` credentials)  
-**Next Milestone**: Complete live OAuth & DB verification, then begin Phase 6 (Scheduling & Publishing)  
-**Overall Progress**: 5/8 phases implemented (Phase 0 not counted in timeline)
+**Current Status**: ✅ Phase 6 Implemented & Unit-Verified (live OAuth, Inngest sync, Gemini & Supabase verification pending real `.env` credentials)  
+**Next Milestone**: Phase 7 (Calendar & Publishing History)  
+**Overall Progress**: 6/8 phases implemented (Phase 0 not counted in timeline)
