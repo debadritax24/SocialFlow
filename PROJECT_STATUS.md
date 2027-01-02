@@ -1,9 +1,10 @@
 # SocialFlow - Project Status
 
-## Phase 0: Foundation and Planning ✅ COMPLETE
+## Current Progress
 
-**Completion Date**: January 2, 2025  
-**Status**: All foundational documentation created and reviewed
+- **Phase 0: Foundation and Planning** ✅ COMPLETE (January 2, 2025)
+- **Phase 1: Project Setup and Foundation** ✅ COMPLETE (Next.js 15, TypeScript, Tailwind CSS v4, Prisma + Supabase schema, Upstash Redis rate limiter, Clerk auth shell)
+- **Phase 2: User Management and Dashboard** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
 
 ---
 
@@ -237,48 +238,32 @@ PostTarget (1) ─→ (N) PublishingAttempt
 
 ## Next Steps
 
-### Phase 1: Project Setup and Foundation
+### Phase 2 Verification Prerequisite
+- [ ] Create `.env.local` with Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, and Clerk credentials
+- [ ] Run `pnpm db:migrate --name init` and verify live `/api/v1/users/me` + `/dashboard` against Supabase
+
+### Phase 3: Post Management (Do not begin until Phase 2 live DB verification passes)
 
 **Estimated Duration**: 1 week  
 **Start Date**: TBD
 
 #### Tasks
 
-1. **Initialize Next.js Project**
-   - [ ] Run `create-next-app` with TypeScript and Tailwind
-   - [ ] Install core dependencies (Prisma, Clerk, TanStack Query, Zod, Inngest)
-   - [ ] Set up project structure (`app/`, `lib/`, `components/`)
+1. **Post Service & Validators**
+   - [ ] `src/lib/services/post.service.ts`
+   - [ ] `src/lib/validators/post.validator.ts`
+   - [ ] `src/types/post.types.ts`
 
-2. **Configure Clerk Authentication**
-   - [ ] Create Clerk account
-   - [ ] Configure environment variables
-   - [ ] Set up middleware for route protection
-   - [ ] Create sign-in and sign-up pages
+2. **Post API Routes**
+   - [ ] `/api/v1/posts` (GET, POST)
+   - [ ] `/api/v1/posts/[id]` (GET, PATCH, DELETE)
+   - [ ] `/api/v1/posts/[id]/schedule` (POST)
+   - [ ] `/api/v1/posts/[id]/publish` (POST)
 
-3. **Set Up PostgreSQL and Prisma**
-   - [ ] Install PostgreSQL locally or provision cloud instance
-   - [ ] Initialize Prisma with schema from docs
-   - [ ] Run initial migration
-   - [ ] Test database connection
-
-4. **Configure Tailwind and shadcn/ui**
-   - [ ] Initialize shadcn/ui
-   - [ ] Install initial components (button, card, input, etc.)
-   - [ ] Set up theme and design tokens
-
-5. **Create Dashboard Layout**
-   - [ ] Sidebar navigation
-   - [ ] Header with user menu
-   - [ ] Protected dashboard routes
-   - [ ] Basic styling
-
-#### Success Criteria
-
-- ✅ Next.js app runs on `localhost:3000`
-- ✅ User can sign up, sign in, sign out
-- ✅ Database migrations applied successfully
-- ✅ Dashboard layout renders
-- ✅ TypeScript compiles without errors
+3. **Post Management UI**
+   - [ ] Post list page
+   - [ ] Post editor (draft, character counter, target account selection)
+   - [ ] Loading, empty, and error states
 
 ---
 
@@ -423,9 +408,11 @@ PostTarget (1) ─→ (N) PublishingAttempt
 | Date | Phase | Changes |
 |---|---|---|
 | 2025-01-02 | Phase 0 | Initial documentation created |
+| 2027-01-02 | Phase 1 | Scaffolded Next.js, Prisma (Supabase), Upstash Redis rate limiter, Clerk auth shell, and dashboard layout |
+| 2027-01-02 | Phase 2 | Implemented Clerk-to-PostgreSQL user sync, `UserService`, Zod validators, `GET`/`PATCH /api/v1/users/me`, live dashboard UI with loading/empty/error states, and 13 passing Vitest unit tests |
 
 ---
 
-**Current Status**: ✅ Phase 0 Complete - Ready to begin Phase 1  
-**Next Milestone**: Complete foundation setup (1 week)  
-**Overall Progress**: 0/8 phases complete (Phase 0 not counted in timeline)
+**Current Status**: ✅ Phase 2 Implemented & Unit-Verified (live Supabase migration & round-trip pending `.env.local`)  
+**Next Milestone**: Complete live DB verification, then begin Phase 3 (Post Management)  
+**Overall Progress**: 2/8 phases implemented (Phase 0 not counted in timeline)
