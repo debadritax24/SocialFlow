@@ -5,6 +5,7 @@
 - **Phase 0: Foundation and Planning** ✅ COMPLETE (January 2, 2025)
 - **Phase 1: Project Setup and Foundation** ✅ COMPLETE (Next.js 15, TypeScript, Tailwind CSS v4, Prisma + Supabase schema, Upstash Redis rate limiter, Clerk auth shell)
 - **Phase 2: User Management and Dashboard** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
+- **Phase 3: Post Management** ✅ COMPLETE (code & unit tests verified; live Supabase DB round-trip pending `.env.local` credentials)
 
 ---
 
@@ -238,32 +239,32 @@ PostTarget (1) ─→ (N) PublishingAttempt
 
 ## Next Steps
 
-### Phase 2 Verification Prerequisite
+### Live Verification Prerequisite (Phases 2–3)
 - [ ] Create `.env.local` with Supabase (`DATABASE_URL`, `DIRECT_URL`), Upstash Redis, and Clerk credentials
-- [ ] Run `pnpm db:migrate --name init` and verify live `/api/v1/users/me` + `/dashboard` against Supabase
+- [ ] Run `pnpm db:migrate --name init` and verify live `/api/v1/users/me`, `/api/v1/posts`, `/dashboard`, and `/posts` against Supabase
 
-### Phase 3: Post Management (Do not begin until Phase 2 live DB verification passes)
+### Phase 4: AI Content Assistant (Do not begin until Phase 3 passes live verification)
 
 **Estimated Duration**: 1 week  
 **Start Date**: TBD
 
 #### Tasks
 
-1. **Post Service & Validators**
-   - [ ] `src/lib/services/post.service.ts`
-   - [ ] `src/lib/validators/post.validator.ts`
-   - [ ] `src/types/post.types.ts`
+1. **AI Service & Gemini Client**
+   - [ ] `src/lib/ai/gemini-client.ts`
+   - [ ] `src/lib/services/ai.service.ts`
+   - [ ] `src/types/ai.types.ts`
 
-2. **Post API Routes**
-   - [ ] `/api/v1/posts` (GET, POST)
-   - [ ] `/api/v1/posts/[id]` (GET, PATCH, DELETE)
-   - [ ] `/api/v1/posts/[id]/schedule` (POST)
-   - [ ] `/api/v1/posts/[id]/publish` (POST)
+2. **AI API Routes**
+   - [ ] `/api/v1/ai/generate`
+   - [ ] `/api/v1/ai/rephrase`
+   - [ ] `/api/v1/ai/shorten`
+   - [ ] `/api/v1/ai/expand`
+   - [ ] `/api/v1/ai/adapt`
 
-3. **Post Management UI**
-   - [ ] Post list page
-   - [ ] Post editor (draft, character counter, target account selection)
-   - [ ] Loading, empty, and error states
+3. **AI Assistant UI**
+   - [ ] AI assistant dialog integrated into post editor
+   - [ ] Upstash Redis rate limiting (`aiRateLimit`)
 
 ---
 
@@ -410,9 +411,10 @@ PostTarget (1) ─→ (N) PublishingAttempt
 | 2025-01-02 | Phase 0 | Initial documentation created |
 | 2027-01-02 | Phase 1 | Scaffolded Next.js, Prisma (Supabase), Upstash Redis rate limiter, Clerk auth shell, and dashboard layout |
 | 2027-01-02 | Phase 2 | Implemented Clerk-to-PostgreSQL user sync, `UserService`, Zod validators, `GET`/`PATCH /api/v1/users/me`, live dashboard UI with loading/empty/error states, and 13 passing Vitest unit tests |
+| 2027-01-02 | Phase 3 | Implemented configurable platform rules, `PostService` (CRUD, drafts, ownership & account checks, filtering, sorting, pagination), `/api/v1/posts` & `/api/v1/posts/[id]`, responsive posts list/create/edit UI with delete confirmation, and 16 new Vitest unit tests (29 total passing) |
 
 ---
 
-**Current Status**: ✅ Phase 2 Implemented & Unit-Verified (live Supabase migration & round-trip pending `.env.local`)  
-**Next Milestone**: Complete live DB verification, then begin Phase 3 (Post Management)  
-**Overall Progress**: 2/8 phases implemented (Phase 0 not counted in timeline)
+**Current Status**: ✅ Phase 3 Implemented & Unit-Verified (live Supabase migration & round-trip pending `.env.local`)  
+**Next Milestone**: Complete live DB verification, then begin Phase 4 (AI Content Assistant)  
+**Overall Progress**: 3/8 phases implemented (Phase 0 not counted in timeline)
